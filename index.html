@@ -338,6 +338,7 @@ const T = [
   ["dither", "", "A little noise added before rounding, which turns quantization distortion into smooth hiss.", ["digital", "bits", 3]],
   ["DSP", "digital signal processing", "Changing sound with arithmetic on samples, or a chip built to do it.", ["digital", "dsp", 6]],
   ["envelope", "", "The shape of a sound’s level over time: attack, decay, sustain, release.", ["analyze", "time", 2]],
+  ["escapement", "gap", "On a Rhodes, the distance between the tine tip and the pickup. Closer is louder and barks more.", ["analyze", "modal", 8]],
   ["even harmonics", "", "Harmonics 2, 4, 6… Asymmetric distortion adds them; they tend to sound smooth and “warm”.", ["effects", "drive", 2], ["analyze", "harm", 4]],
   ["FIR filter", "finite impulse response", "A filter without feedback: its output is a weighted sum of recent inputs.", ["digital", "dsp", 6]],
   ["flanger", "", "A very short modulated delay with feedback. The comb notches sweep up and down.", ["effects", "chorus", 5]],
@@ -358,6 +359,7 @@ const T = [
   ["little-endian", "", "Storing a multi-byte number smallest byte first, as .wav files do.", ["digital", "wav", 8]],
   ["LSB / MSB", "least / most significant bit", "The smallest step of a converter, and the bit worth half of full scale.", ["digital", "dac", 5]],
   ["MAC", "multiply-accumulate", "a = a + x × c. The basic step of almost every audio algorithm.", ["digital", "dsp", 6]],
+  ["magnetic pickup", "", "A magnet and a coil. A moving steel tine or string changes the flux through the coil, which gives a voltage that follows its speed.", ["analyze", "modal", 8]],
   ["MIDI", "", "A protocol for performance messages (notes, controllers), not audio.", ["digital", "midi", 7]],
   ["modal analysis", "FEA", "Finding the natural modes of an object by simulation, with their frequencies and shapes.", ["analyze", "modal", 8]],
   ["mode", "node", "One natural way an object can vibrate, at its own frequency. A node is a point that stays still in that mode.", ["waves", "series", 2]],
@@ -387,6 +389,7 @@ const T = [
   ["transfer curve", "", "Output plotted against input for a device. A straight diagonal means no distortion.", ["effects", "drive", 2]],
   ["tremolo", "", "A regular wobble in level.", ["analyze", "time", 2]],
   ["velocity", "", "In MIDI, how fast a key was pressed, from 1 to 127.", ["digital", "midi", 7]],
+  ["voicing", "", "On a Rhodes, where the tine tip sits across the pickup pole. Centred gives mostly the octave; off-centre gives a strong fundamental.", ["analyze", "modal", 8]],
   ["wow / flutter", "", "Slow and fast speed changes of tape or vinyl, heard as pitch wobble.", ["effects", "tape", 4]],
   ["YIN", "", "A pitch-tracking method that finds the period of a wave by comparing it with delayed copies of itself.", ["analyze", "move", 6]]
 ];
