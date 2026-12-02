@@ -534,6 +534,54 @@ footer { padding-top: 40px; font: 400 11px/1.6 var(--f-mono); text-transform: up
         <div class="note try">Try the air listener at 12 mm: the tine's second bending at 1216 Hz becomes the loudest mode, about 9 dB above the note. It dies within a second (T60 0.8 s against 6.7 s for the note), so you hear it as a short bright "ping" on top of the note. Through the pickup the same mode is 9 dB below the note, which is one reason a Rhodes sounds rounder through its amp than right next to the tines.</div>
         </div>
         <div class="note">Check your tool before trusting the numbers. Set the display deformation to 2 mm: if the energy becomes four times bigger (0.048 J instead of 0.012 J), the value is the mode's strain energy at that scale, and the formulas above apply. The model leaves out the hammer's bounce, the exact strike and pickup points (only approximated by <i>w</i>), the pickup's non-linearity and the air. It is a well-founded first sketch of the sound, not a recording.</div>
+        <div id="hl-sec">
+        <h3><span class="n">8.5</span>where the tine sits: the pickup's magnetic hill</h3>
+        <div class="prose">
+          <p>A Rhodes pickup is a magnet with a coil wound around it. The tine is steel, so the closer its tip comes to the pole, the more of the magnet's field (the <b>flux</b>, Φ) it pulls through the coil. Plot that flux against where the tip is and you get a <b>hill</b>: highest with the tip right in front of the pole, lower on either side. The coil only gives a voltage while the flux is <i>changing</i> (Faraday's law):</p>
+          <p><code>V = N · (∂Φ/∂x) · (dx/dt)</code></p>
+          <p>That is the number of turns <i>N</i>, times the <b>slope of the hill</b> where the tip is, times <b class="vx-vel">how fast</b> the tip moves (8.4). The speed comes from the hammer. The slope comes from how the pickup is set up, with two screws: <b>voicing</b> moves the tip up or down across the pole, along the swing; the <b>gap</b> (escapement) moves the pickup closer to or further from the tip.</p>
+        </div>
+
+        <div class="lab">
+          <div class="lab-top"><span class="lab-name">4 · voicing, gap and the harmonics they make</span></div>
+          <p class="vx-sub">Left: the tine tip in front of the pickup, from the side. Right: the hill at this gap (dashed: the closest gap), the stretch of hill the swing covers, and its slope at rest. Below: what the coil gives out, and the harmonics in it.</p>
+          <div class="grid2">
+            <div class="screen"><canvas id="hl-cv0" aria-label="side view of the tine tip in front of the pickup"></canvas></div>
+            <div class="screen"><canvas id="hl-cv1" aria-label="flux against tip position: the magnetic hill"></canvas></div>
+          </div>
+          <div class="mctl">
+            <label>voicing · tip height<span><input type="range" id="hl-x" min="-1.5" max="1.5" step="0.05" value="0.35" aria-label="voicing"><b id="hl-xv"></b></span></label>
+            <label>gap · escapement<span><input type="range" id="hl-d" min="0.3" max="1.5" step="0.05" value="0.5" aria-label="gap"><b id="hl-dv"></b></span></label>
+            <label>swing · how hard you play<span><input type="range" id="hl-a" min="0.05" max="0.8" step="0.05" value="0.3" aria-label="swing"><b id="hl-av"></b></span></label>
+          </div>
+          <div class="seg">
+            <span class="ctl-label">set-ups</span>
+            <button class="key" type="button" data-hl="0,0.5,0.3">centred · octave</button>
+            <button class="key" type="button" data-hl="0.35,0.5,0.3" aria-pressed="true">sweet spot</button>
+            <button class="key" type="button" data-hl="0.3,0.3,0.6">close &amp; hard · bark</button>
+            <button class="key" type="button" data-hl="0.6,1.3,0.3">far · clean</button>
+            <button class="key hot" type="button" id="hl-play">▶ listen</button>
+          </div>
+          <div class="screen short" style="margin-top:12px"><canvas id="hl-cv2" aria-label="tine position and pickup voltage over two cycles"></canvas></div>
+          <div class="legend-row"><span><i style="background:var(--muted)"></i>tip position</span><span><i style="background:var(--accent)"></i>coil voltage</span></div>
+          <div class="screen" style="margin-top:12px"><canvas id="hl-cv3" aria-label="harmonic levels of the pickup voltage"></canvas></div>
+          <div class="readout" id="hl-ro"></div>
+        </div>
+
+        <div class="prose">
+          <p><b>Why the octave on top of the hill.</b> At the peak, moving up and moving down both <i>lower</i> the flux, so it can't tell up from down. Over one swing (middle → up → middle → down → middle) the flux goes down and up <i>twice</i>, and the voltage with it. Near the peak the hill is close to <code>Φ ≈ 1 − k·x²</code>, and squaring removes the sign. With <code>x = A·sin(ωt)</code>, <code>x² = A²·(½ − ½·cos 2ωt)</code>: the flux moves at 2ω, one octave up. On the side of the hill the slope keeps one sign through the swing, so the voltage follows the tip and you get the fundamental.</p>
+          <p><b>What the gap does.</b> It changes the hill itself. Further away the hill is <b>lower</b>, so every slope is gentler and the signal is weaker, and <b>wider</b>, so the swing sees a straighter piece of it. Harmonics come from how much the hill <i>bends</i> inside the swing. Two things add bend: a small gap (a narrow hill) and a hard note (a big swing). That is the bark, and why it grows with dynamics and fades as the note dies away.</p>
+        </div>
+        <div class="tbl-wrap"><table class="vx-tbl">
+          <tr><th>tip on the hill</th><th>slope over the swing</th><th>voltage</th><th>you hear</th></tr>
+          <tr><td>on top (centred)</td><td>flips sign at the peak</td><td>repeats twice per swing</td><td>mostly the octave, thin and hollow</td></tr>
+          <tr><td>near the top</td><td>changes a lot</td><td>bent, lopsided</td><td>note plus strong 2nd, 3rd… harmonics: bark</td></tr>
+          <tr><td>on the side</td><td>steep, almost straight</td><td>a copy of the tip's speed</td><td>strong fundamental, round</td></tr>
+          <tr><td>far down</td><td>gentle</td><td>small</td><td>clean but weak</td></tr>
+        </table></div>
+        <div class="note try">Press <kbd>close &amp; hard · bark</kbd> and listen, then bring the swing down to 0.1 and listen again: same pickup, softer note, far fewer harmonics. Then press <kbd>centred · octave</kbd>: the bar for H2 towers over the note. The voltage is always centred on zero: the flux is always positive, but its change goes both ways.</div>
+        <div class="note">This hill is a smooth bell with made-up numbers: height 0.3 / gap, width 0.25 + 0.4 × gap, everything in one arbitrary unit. Only the ratios matter, mainly the swing against the width of the hill. The sound is the same model with a pure tine (no tone bar, no hammer) whose swing dies away. A real pickup's hill can be measured by moving a Hall sensor across the pole at a few gaps; fit a curve to each and the rest of this lab stays the same.</div>
+        </div>
       </div>
     </section>
 
@@ -1753,6 +1801,132 @@ if (reduce) { F1.run = false; $("vx-p1").textContent = "▶ play"; F1.t = 0.25 /
 let seen = false, raf = 0;   // animate only while the section is on screen
 function loop(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; fig1(dt); fig2(reduce ? 0 : dt); fig3(dt); raf = seen ? requestAnimationFrame(loop) : 0; }
 new IntersectionObserver(es => { seen = es.some(e => e.isIntersecting); if (seen && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }, { rootMargin: "100px" }).observe($("vx-sec"));
+})();
+/* ---- 8.5 where the tine sits: the pickup's magnetic hill (voicing, gap, swing → harmonics) ---- */
+(() => {
+const C = {};
+function readColors() { const cs = getComputedStyle(document.documentElement); ["screen", "screen-ink", "screen-dim", "screen-grid", "screen-accent", "s-blue"].forEach(k => C[k] = cs.getPropertyValue("--" + k).trim()); }
+readColors();
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", readColors);
+new MutationObserver(readColors).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+function fit(cv) {
+  const r = devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+  const g = cv.getContext("2d"); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); g.textAlign = "left"; g.textBaseline = "alphabetic"; return [g, w, h];
+}
+const mono = (px, wt = 400) => `${wt} ${px}px 'IBM Plex Mono', monospace`;
+
+// the hill: flux through the coil against tip position x, for a gap d (illustrative units)
+const sig = d => 0.25 + 0.4 * d, hgt = d => 0.3 / d;
+const phi = (x, d) => hgt(d) * Math.exp(-x * x / (2 * sig(d) ** 2));
+const dphi = (x, d) => -x / sig(d) ** 2 * phi(x, d);
+// one cycle of coil voltage: V ∝ (∂Φ/∂x) · (dx/dt), x = o + A·sin θ
+function volts(o, d, A, N = 256) { const v = new Float64Array(N); for (let i = 0; i < N; i++) { const th = TAU * i / N; v[i] = dphi(o + A * Math.sin(th), d) * A * Math.cos(th); } return v; }
+function harmonics(v, K = 8) { const N = v.length, h = []; for (let n = 1; n <= K; n++) { let re = 0, im = 0; for (let i = 0; i < N; i++) { const a = TAU * n * i / N; re += v[i] * Math.cos(a); im -= v[i] * Math.sin(a); } h.push(2 * Math.hypot(re, im) / N); } return h; }
+const peak = v => v.reduce((m, x) => Math.max(m, Math.abs(x)), 0);
+const REF = peak(volts(0.35, 0.5, 0.3));   // the "sweet spot" set-up = 0 dB
+const NAMES = ["note", "oct", "oct+5", "2 oct", "+3rd", "+5th", "+7th", "3 oct"];
+
+const S = { t: 0 };
+const val = id => +$(id).value;
+function state() { const o = val("hl-x"), d = val("hl-d"), A = val("hl-a"), v = volts(o, d, A), h = harmonics(v); return { o, d, A, v, h }; }
+
+function draw(dt) {
+  S.t += dt;
+  const { o, d, A, v, h } = state(), th = TAU * 0.4 * S.t, xn = o + A * Math.sin(th);
+  /* side view */
+  let [g, w, hh] = fit($("hl-cv0"));
+  const cy = hh / 2 + 6, u = hh / 4.4, px = 64;
+  g.font = mono(10, 500); g.fillStyle = C["screen-ink"]; g.textBaseline = "top"; g.fillText("SIDE VIEW · TIP SLOWED DOWN", 10, 10);
+  g.fillStyle = C["screen-grid"]; g.fillRect(px - 40, cy - u * 0.95, 30, u * 1.9);            // coil
+  g.fillStyle = C["screen-dim"]; g.fillRect(px - 10, cy - u * 0.28, 10, u * 0.56);           // pole piece
+  g.font = mono(9.5); g.fillText("PICKUP", px - 44, cy + u + 8);
+  g.strokeStyle = C["screen-grid"]; g.setLineDash([3, 4]); g.lineWidth = 1; g.beginPath(); g.moveTo(px, cy); g.lineTo(w - 10, cy); g.stroke(); g.setLineDash([]);
+  const tx = px + 8 + d / 1.5 * (w - px - 110);
+  g.strokeStyle = C["screen-accent"]; g.lineWidth = 3; g.globalAlpha = 0.35; g.beginPath(); g.moveTo(tx, cy - (o - A) * u); g.lineTo(tx, cy - (o + A) * u); g.stroke(); g.globalAlpha = 1;
+  g.strokeStyle = C["screen-ink"]; g.lineWidth = 4; g.lineCap = "round"; g.beginPath(); g.moveTo(w - 12, cy - o * u); g.lineTo(tx, cy - xn * u); g.stroke();
+  g.fillStyle = C["screen-accent"]; g.beginPath(); g.arc(tx, cy - xn * u, 5.5, 0, TAU); g.fill();
+  g.strokeStyle = C["s-blue"]; g.fillStyle = C["s-blue"]; g.lineWidth = 1; g.beginPath(); g.moveTo(px, hh - 16); g.lineTo(tx, hh - 16); g.stroke();
+  g.textBaseline = "bottom"; g.textAlign = "center"; g.fillText("GAP " + d.toFixed(2), (px + tx) / 2, hh - 19);
+  g.textAlign = "left"; g.fillStyle = C["screen-dim"]; g.textBaseline = "middle"; g.fillText("VOICING " + (o > 0 ? "+" : "") + o.toFixed(2), Math.min(tx + 12, w - 110), cy - o * u - 14);
+  /* the hill */
+  [g, w, hh] = fit($("hl-cv1"));
+  const P = { l: 12, r: 12, t: 28, b: 22 }, X = x => P.l + (x + 2) / 4 * (w - P.l - P.r), Y = p => hh - P.b - p * (hh - P.t - P.b);
+  g.font = mono(10, 500); g.fillStyle = C["screen-ink"]; g.textBaseline = "top"; g.fillText("FLUX Φ AGAINST TIP POSITION", 10, 10);
+  g.strokeStyle = C["screen-grid"]; g.lineWidth = 1; g.beginPath(); g.moveTo(P.l, Y(0)); g.lineTo(w - P.r, Y(0)); g.moveTo(X(0), Y(0)); g.lineTo(X(0), Y(0) + 4); g.stroke();
+  g.font = mono(9); g.fillStyle = C["screen-dim"]; g.textAlign = "center"; g.fillText("POLE CENTRE", X(0), Y(0) + 6); g.textAlign = "left";
+  const curve = (dd, from = -2, to = 2) => { g.beginPath(); for (let i = 0; i <= 160; i++) { const x = from + (to - from) * i / 160; i ? g.lineTo(X(x), Y(phi(x, dd))) : g.moveTo(X(x), Y(phi(x, dd))); } g.stroke(); };
+  g.strokeStyle = C["screen-dim"]; g.setLineDash([3, 4]); curve(0.3); g.setLineDash([]);
+  g.strokeStyle = C["screen-ink"]; g.lineWidth = 2; curve(d);
+  g.strokeStyle = C["screen-accent"]; g.lineWidth = 6; g.globalAlpha = 0.45; curve(d, o - A, o + A); g.globalAlpha = 1;
+  const m = dphi(o, d), L = 0.45;
+  g.strokeStyle = C["s-blue"]; g.lineWidth = 1.5; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(X(o - L), Y(phi(o, d) - m * L)); g.lineTo(X(o + L), Y(phi(o, d) + m * L)); g.stroke(); g.setLineDash([]);
+  g.fillStyle = C["screen-accent"]; g.beginPath(); g.arc(X(xn), Y(phi(xn, d)), 5.5, 0, TAU); g.fill();
+  g.font = mono(9.5, 500); g.fillStyle = C["s-blue"]; g.textAlign = "right"; g.fillText("SLOPE " + m.toFixed(2), w - 10, 10); g.textAlign = "left";
+  /* voltage over time */
+  [g, w, hh] = fit($("hl-cv2"));
+  const mid = hh / 2, N = v.length, cyc = 2, sc = (hh / 2 - 10) / (REF * 2.2);
+  g.strokeStyle = C["screen-grid"]; g.lineWidth = 1; g.beginPath(); g.moveTo(0, mid); g.lineTo(w, mid); g.stroke();
+  g.strokeStyle = C["screen-dim"]; g.lineWidth = 1.5; g.beginPath();
+  for (let i = 0; i <= 300; i++) { const y = mid - Math.sin(TAU * cyc * i / 300) * (hh / 2 - 14); i ? g.lineTo(i / 300 * w, y) : g.moveTo(0, y); } g.stroke();
+  g.strokeStyle = C["screen-accent"]; g.lineWidth = 2.2; g.beginPath();
+  for (let i = 0; i <= 300; i++) { const k = Math.floor((i / 300 * cyc % 1) * N) % N, y = Math.max(3, Math.min(hh - 3, mid - v[k] * sc)); i ? g.lineTo(i / 300 * w, y) : g.moveTo(0, y); } g.stroke();
+  const cx = ((th % TAU) / (TAU * cyc)) * w; g.strokeStyle = C["screen-ink"]; g.globalAlpha = 0.4; g.lineWidth = 1; g.beginPath(); g.moveTo(cx, 0); g.lineTo(cx, hh); g.stroke(); g.globalAlpha = 1;
+  g.font = mono(9.5, 500); g.fillStyle = C["screen-ink"]; g.textBaseline = "top"; g.fillText("TWO SWINGS · VOLTAGE SCALED TO THE SWEET SPOT", 10, 8);
+  /* harmonics */
+  [g, w, hh] = fit($("hl-cv3"));
+  const hm = Math.max(...h, 1e-12), db = h.map(a => 20 * Math.log10(a / hm + 1e-9)), Q = { l: 36, r: 10, t: 30, b: 36 };
+  const Yd = x => Q.t + (-Math.max(-60, x)) / 60 * (hh - Q.t - Q.b), bw = (w - Q.l - Q.r) / 8;
+  g.font = mono(10, 500); g.fillStyle = C["screen-ink"]; g.textBaseline = "top"; g.fillText("HARMONICS OF THE VOLTAGE · DB RE THE STRONGEST", 10, 9);
+  g.font = mono(9); g.strokeStyle = C["screen-grid"]; g.lineWidth = 1; g.textAlign = "right"; g.textBaseline = "middle";
+  for (let k = 0; k >= -60; k -= 20) { g.beginPath(); g.moveTo(Q.l, Yd(k) + .5); g.lineTo(w - Q.r, Yd(k) + .5); g.stroke(); g.fillStyle = C["screen-dim"]; g.fillText(String(k), Q.l - 6, Yd(k)); }
+  g.textAlign = "center";
+  db.forEach((x, n) => {
+    const cxn = Q.l + bw * (n + 0.5), y = Yd(x);
+    g.fillStyle = n === 0 ? C["screen-accent"] : C["screen-ink"]; if (x > -60) g.fillRect(cxn - bw * 0.28, y, bw * 0.56, hh - Q.b - y);
+    g.font = mono(9.5, 500); g.fillStyle = C["screen-ink"]; g.textBaseline = "top"; g.fillText("H" + (n + 1), cxn, hh - Q.b + 5);
+    g.font = mono(9); g.fillStyle = C["screen-dim"]; g.fillText(NAMES[n].toUpperCase(), cxn, hh - Q.b + 18);
+    if (x > -58) { g.font = mono(9); g.fillStyle = C["screen-ink"]; g.textBaseline = "bottom"; g.fillText(Math.round(x), cxn, y - 3); }
+  });
+  g.textAlign = "left";
+}
+
+function readout() {
+  const { o, d, A, v, h } = state();
+  $("hl-xv").textContent = (o > 0 ? "+" : "") + o.toFixed(2); $("hl-dv").textContent = d.toFixed(2); $("hl-av").textContent = A.toFixed(2);
+  const lv = 20 * Math.log10(peak(v) / REF + 1e-9), top = h.indexOf(Math.max(...h)), h21 = 20 * Math.log10(h[1] / (h[0] + 1e-12) + 1e-12);
+  const even = h[1] ** 2 + h[3] ** 2 + h[5] ** 2 + h[7] ** 2, all = h.reduce((s, a) => s + a * a, 0), above = 1 - h[0] ** 2 / (all || 1);
+  $("hl-ro").innerHTML = `<span>level <b>${lv >= 0 ? "+" : ""}${lv.toFixed(1)} dB</b> re sweet spot</span><span>strongest <b>H${top + 1} · ${NAMES[top]}</b></span><span>H2 vs note <b>${h21 > 40 ? "≫ +40" : (h21 >= 0 ? "+" : "") + h21.toFixed(1)} dB</b></span><span>energy above the note <b>${Math.round(above * 100)} %</b> · even share <b>${Math.round(even / (all || 1) * 100)} %</b></span>`;
+}
+function setFromPreset(b) {
+  const [o, d, A] = b.dataset.hl.split(",").map(Number);
+  $("hl-x").value = o; $("hl-d").value = d; $("hl-a").value = A;
+  document.querySelectorAll("[data-hl]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  readout(); if (!raf) draw(0);
+}
+document.querySelectorAll("[data-hl]").forEach(b => b.addEventListener("click", () => setFromPreset(b)));
+["hl-x", "hl-d", "hl-a"].forEach(id => $(id).addEventListener("input", () => { document.querySelectorAll("[data-hl]").forEach(x => x.setAttribute("aria-pressed", "false")); readout(); if (!raf) draw(0); }));
+
+// listen: a D3 tine through this pickup. The swing dies away (T60 4 s), so the bark fades with it.
+// Not normalised: the sweet spot sits at a fixed level, so a bigger gap really sounds quieter.
+$("hl-play").addEventListener("click", () => {
+  const { o, d, A } = state(), sr = 44100, f = 146.83, n = Math.round(sr * 3), x = new Float32Array(n), w = TAU * f, k = 6.91 / 4;
+  for (let j = 0; j < n; j++) {
+    const t = j / sr, a = A * Math.exp(-k * t), th = w * t;
+    const y = dphi(o + a * Math.sin(th), d) * a * Math.cos(th) / REF * 0.22;
+    x[j] = Math.tanh(y) * Math.min(1, t / 0.002) * Math.min(1, (n - j) / (sr * 0.1));
+  }
+  ensureCtx(); stopPlay();
+  const b = ctx.createBuffer(1, n, sr); b.getChannelData(0).set(x);
+  src = ctx.createBufferSource(); src.buffer = b; src.connect(master); src.start();
+});
+
+let last = performance.now(), raf = 0, seen = false;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; draw(reduce ? 0 : dt); raf = seen ? requestAnimationFrame(loop) : 0; }
+new IntersectionObserver(es => { seen = es.some(e => e.isIntersecting); if (seen && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }, { rootMargin: "100px" }).observe($("hl-sec"));
+new ResizeObserver(() => { if (!raf) draw(0); }).observe($("hl-sec"));
+readout();
 })();
 })();
 </script>
