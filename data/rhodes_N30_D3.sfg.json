@@ -1,6 +1,6 @@
 {
  "format": "sfg-modal/1",
- "name": "Rhodes N30 \u00b7 D3 146.83 Hz \u00b7 tone bar assembly (FE)",
+ "name": "Rhodes N30 \u00b7 D3 tone bar assembly (FE) \u00b7 note at 164.65 Hz = E3, not tuned",
  "source": {
   "solver": "CalculiX 2.21, *FREQUENCY, 40 modes",
   "mesh": "87,203 nodes \u00b7 49,924 C3D10",
